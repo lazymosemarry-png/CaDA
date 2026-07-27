@@ -8,7 +8,10 @@ model_params:
    'ff_hidden_dim': 512 
    'ffd': 'siglu' 
    'norm_type': 'rms' 
-   'use_sparse': 'topk'   # relu topk entmax15 sparsemax a-entmax False 
+   'use_sparse': 'topk'   # relu topk entmax15 sparsemax a-entmax False
+   'use_now_future': false
+   'future_dim': 128
+   'future_heads': 8
 
 
 

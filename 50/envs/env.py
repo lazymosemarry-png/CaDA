@@ -146,7 +146,9 @@ class MTVRPEnv(EnvBase):
             td = self.generator(batch_size=batch_size).to('cuda')
         batch_size = [batch_size] if isinstance(batch_size, int) else batch_size
         self.to(td.device)
-        return super().reset(td, batch_size=batch_size)
+        # The rollout batch is dynamic and ``step`` already bypasses EnvBase.
+        # TorchRL 0.6 otherwise rejects it against the empty EnvBase batch.
+        return self._reset(td, batch_size=batch_size)
 
     def _reset(self, td: Optional[TensorDict] = None, batch_size: Optional[list] = None,) -> TensorDict:
 
@@ -174,6 +176,8 @@ class MTVRPEnv(EnvBase):
             batch_size=batch_size,
             device=device,
         )
+        if "p_s_tag" in td.keys():
+            td_reset.set("p_s_tag", td["p_s_tag"])
         td_reset.set("action_mask", self.get_action_mask(td_reset))
         return td_reset
 

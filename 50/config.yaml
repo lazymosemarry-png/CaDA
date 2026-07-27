@@ -10,6 +10,9 @@ model_params:
    'norm_type': 'rms' 
    'use_sparse': 'topk'   # relu topk entmax15 sparsemax a-entmax False 
    'p_num': 5
+   'use_now_future': false
+   'future_dim': 128
+   'future_heads': 8
 
 optimizer_params:
     'optimizer':
